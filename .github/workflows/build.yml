@@ -1,0 +1,17 @@
+name: Build
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: No sorry, no added axioms
+        run: "! grep -rnE '\\bsorry\\b|\\badmit\\b|^axiom|native_decide' --include='*.lean' --exclude-dir=.lake ."
+      - uses: leanprover/lean-action@v1
