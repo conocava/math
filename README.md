@@ -1,6 +1,6 @@
 # math
 
-Lean 4 proofs for the papers at [research.conorcavanaugh.com](https://research.conorcavanaugh.com).
+Lean 4 proofs and check programs for the papers at [research.conorcavanaugh.com](https://research.conorcavanaugh.com).
 
 | Folder | Paper | Main theorems |
 |---|---|---|
@@ -33,6 +33,29 @@ lake build
 
 To build one paper, name its library from `lakefile.toml`, for example `lake build JohnEllipsoids`.
 
+## Check programs
+
+These programs reproduce the finite computations reported in the papers. They need only Python 3 (standard library), or a C compiler for the last one. The Lean proofs do not depend on them. Run each one from its own folder.
+
+| Folder | Command | What it checks |
+|---|---|---|
+| `hilbert-volumes` | `python3 verify_hilbert.py` | the matrix identities at random rational points |
+| `john-ellipsoids` | `python3 lyz_equality_enumeration.py` | the list of centrally symmetric 2-level polytopes up to dimension 5 and their equality cases |
+| `john-ellipsoids` | `python3 lyz_examples.py` | the volumes of the explicit examples |
+| `projective-covers` | `python3 certify_envelope_calculus.py` | the rational inequalities used in the written proof of the envelope theorem |
+| `projective-covers` | `python3 check_arbitrary_covers.py` | the smallest covers over fields with 2 and 3 elements |
+| `chomp` | `python3 chomp_checks.py 40 20` | the eleven conjectures on all boards with at most 40 cells |
+| `chomp` | `python3 chomp_general_checks.py 34` | the equality theorem on all boards with at most 34 cells |
+| `chomp` | `python3 check_families.py` | the two-row lemma, the hook-section recurrence and the closed forms |
+| `random-chomp` | `python3 verify_hooks.py 25 40` | the hook formula and the inequality P(B) < 1/2 on all boards with at most 40 cells |
+| `kuramoto` | `python3 verify_example.py` | the examples, with exact root isolation |
+| `oooooob` | `python3 verify_gq.py 8` | the family of P-positions for q up to 8 |
+| `chomp-density` | `cc -O2 -o chomp_density_counts chomp_density_counts.c && ./chomp_density_counts 13` | the table of P-position counts |
+
 ## Use of AI
 
-The AI system Ingenuity was used throughout this work, including to find the proofs and to write the Lean code. The papers have not been peer reviewed. Conor Cavanaugh is responsible for the content.
+The AI system Ingenuity was used throughout this work, including to find the proofs and to write the Lean code and the programs. The papers have not been peer reviewed. Conor Cavanaugh is responsible for the content.
+
+## License
+
+Copyright 2026 Conor Cavanaugh. The Lean files and the programs are released under the [Apache License 2.0](LICENSE). The papers themselves are not covered by this license.
